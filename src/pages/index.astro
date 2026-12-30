@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, formatDate, projects } from '../site';
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <section class="intro">
+    <h1 lang="sa">स्वहस्त</h1>
+    <p>Svahasta is Sanskrit for “one’s own hand”, and for the signature that hand leaves. This is where I keep my projects, writing and demos.</p>
+  </section>
+  {posts.length > 0 && (
+    <section>
+      <h2>Writing</h2>
+      <ul class="list">
+        {posts.map((p) => (
+          <li><a href={`/writing/${p.id}/`}>{p.data.title}</a><p class="meta">{formatDate(p.data.date)}</p></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {projects.length > 0 && (
+    <section>
+      <h2>Projects</h2>
+      <ul class="list">
+        {projects.map((p) => <li><a href={p.url}>{p.name}</a><p>{p.description}</p></li>)}
+      </ul>
+    </section>
+  )}
+</Base>
